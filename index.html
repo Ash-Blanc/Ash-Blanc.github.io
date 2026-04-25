@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashwani Burnwal | AI Researcher & Builder</title>
+  <meta name="description" content="Portfolio of Ashwani Burnwal — self-taught programmer, AI researcher, and builder exploring agentic systems, inference-time optimization, and SWE-driven ML.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            dark: '#0a0a0b',
+            surface: '#121216',
+            accent: '#6366f1',
+            accent2: '#8b5cf6',
+            glow: 'rgba(99, 102, 241, 0.3)',
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            glow: 'glow 3s ease-in-out infinite alternate',
+            slideUp: 'slideUp 0.8s ease-out forwards',
+            slideIn: 'slideIn 0.6s ease-out forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 40px rgba(99, 102, 241, 0.2)' },
+              '100%': { boxShadow: '0 0 60px rgba(99, 102, 241, 0.4)' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(40px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            slideIn: {
+              '0%': { opacity: '0', transform: 'translateX(-20px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #0a0a0b;
+      color: #e5e5e5;
+      overflow-x: hidden;
+    }
+    
+    .mesh-gradient {
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.12) 0%, transparent 40%),
+                  radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.1) 0%, transparent 40%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 1rem;
+    }
+    
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px) scale(1.01);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(99, 102, 241, 0.4);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+    }
+    
+    .grain {
+      position: fixed;
+      inset: 0;
+      opacity: 0.015;
+      z-index: 100;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .tag-pill {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+    
+    .link-underline {
+      position: relative;
+      text-decoration: none;
+    }
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #6366f1;
+      transition: width 0.3s ease;
+    }
+    .link-underline:hover::after {
+      width: 100%;
+    }
+    
+    .animate-delay-100 { animation-delay: 0.1s; }
+    .animate-delay-200 { animation-delay: 0.2s; }
+    .animate-delay-300 { animation-delay: 0.3s; }
+    .animate-delay-400 { animation-delay: 0.4s; }
+    .animate-delay-500 { animation-delay: 0.5s; }
+    .animate-delay-600 { animation-delay: 0.6s; }
+    .animate-delay-700 { animation-delay: 0.7s; }
+    .animate-delay-800 { animation-delay: 0.8s; }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-accent selection:text-white">
+
+  <div class="mesh-gradient"></div>
+  <div class="grain"></div>
+
+  <main class="px-6 py-20 md:px-20 md:py-32 max-w-7xl mx-auto relative z-10">
+
+    <!-- HERO SECTION -->
+    <header class="mb-28 animate-slideUp">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-sm font-medium text-indigo-400 mb-3 tracking-wider uppercase" style="animation-delay: 0.1s; animation: slideIn 0.6s ease-out forwards; opacity: 0;">
+            AI Researcher & Builder
+          </p>
+          <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight mb-4" style="animation-delay: 0.2s; animation: slideUp 0.8s ease-out forwards; opacity: 0;">
+            <span class="text-white">Ashwani</span><br>
+            <span class="text-gradient">Burnwal</span>
+          </h1>
+          <p class="text-lg text-gray-400 max-w-xl leading-relaxed mb-6" style="animation-delay: 0.3s; animation: slideUp 0.8s ease-out 0.2s forwards; opacity: 0;">
+            Self-taught programmer and aspiring AI researcher with strong foundations in algorithms,
+            competitive programming, and modern software development. Actively explores contemporary AI research—
+            especially <span class="text-indigo-300">agentic systems</span>,
+            <span class="text-indigo-300">inference-time optimization</span>,
+            and <span class="text-indigo-300">SWE-driven ML</span>.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6" style="animation-delay: 0.4s; animation: slideUp 0.8s ease-out 0.3s forwards; opacity: 0;">
+            <span class="tag-pill">Python</span>
+            <span class="tag-pill">AI/ML</span>
+            <span class="tag-pill">Agentic Systems</span>
+            <span class="tag-pill">Algorithms</span>
+            <span class="tag-pill">TypeScript</span>
+          </div>
+        </div>
+        
+        <div class="shrink-0">
+          <div class="glass rounded-2xl p-6 w-72 md:w-80 animate-glow" style="animation-delay: 0.5s; animation: slideUp 0.8s ease-out 0.4s forwards; opacity: 0;">
+            <div class="space-y-3">
+              <a href="https://github.com/Ash-Blanc" target="_blank" class="flex items-center gap-3 text-gray-300 hover:text-white transition-colors link-underline group">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span class="group-hover:text-indigo-300">github.com/Ash-Blanc</span>
+              </a>
+              <a href="https://x.com/noob_contrarian" target="_blank" class="flex items-center gap-3 text-gray-300 hover:text-white transition-colors link-underline group">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <span class="group-hover:text-indigo-300">x.com/noob_contrarian</span>
+              </a>
+              <a href="https://linkedin.com/in/ashwin-burnwal-115b081b9" target="_blank" class="flex items-center gap-3 text-gray-300 hover:text-white transition-colors link-underline group">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+                <span class="group-hover:text-indigo-300">linkedin.com/in/ashwin-burnwal</span>
+              </a>
+              <a href="https://huggingface.co/collections/AshBlanc/agentic-papers" target="_blank" class="flex items-center gap-3 text-gray-300 hover:text-white transition-colors link-underline group">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="8" fill="currentColor">🤗</text></svg>
+                <span class="group-hover:text-indigo-300">HuggingFace collection</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section class="mb-24">
+      <h2 class="text-2xl md:text-3xl font-serif font-semibold mb-8 flex items-center gap-3">
+        <span class="text-indigo-400">✦</span> Achievements & Honors
+      </h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="glass p-6 rounded-xl card-hover border-l-4 border-l-indigo-500 animate-slideUp animate-delay-200">
+          <p class="text-gray-200">🏅 <strong>INOI Bronze Medalist (2024)</strong> — Indian Olympiad in Informatics; ranked among top ~50–60 competitive programmers in India (first attempt).</p>
+        </div>
+        <div class="glass p-6 rounded-xl card-hover border-l-4 border-l-pink-500 animate-slideUp animate-delay-300">
+          <p class="text-gray-200">🌍 <strong>International Youth Mathematical Challenge — Qualified (2022)</strong> — Cleared qualification and pre-final rounds.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH INTERESTS SECTION -->
+    <section class="mb-24">
+      <h2 class="text-2xl md:text-3xl font-serif font-semibold mb-8 flex items-center gap-3">
+        <span class="text-indigo-400">◈</span> Research Focus
+      </h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="glass p-5 rounded-xl card-hover animate-slideUp animate-delay-400">
+          <p class="text-gray-200 text-sm">1. <strong>Inference-time optimization</strong> and efficiency tricks</p>
+        </div>
+        <div class="glass p-5 rounded-xl card-hover animate-slideUp animate-delay-500">
+          <p class="text-gray-200 text-sm">2. <strong>Agentic systems</strong> and tool-using LLMs</p>
+        </div>
+        <div class="glass p-5 rounded-xl card-hover animate-slideUp animate-delay-600">
+          <p class="text-gray-200 text-sm">3. <strong>Software-engineering-centric ML systems</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="mb-24">
+      <h2 class="text-2xl md:text-3xl font-serif font-semibold mb-8 flex items-center gap-3">
+        <span class="text-indigo-400">▣</span> Featured Projects
+      </h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- pixel-perfect -->
+        <article class="glass rounded-2xl p-6 card-hover group animate-slideUp animate-delay-100">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+            </div>
+            <div class="flex items-center gap-2 text-yellow-400">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <span class="text-sm">10★</span>
+            </div>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-indigo-300 transition-colors">
+            <a href="https://github.com/Ash-Blanc/pixel-perfect" target="_blank" class="link-underline">pixel-perfect</a>
+          </h3>
+          <p class="text-gray-400 text-sm mb-4">CLI that helps migrate your tech stack for your webapp — automate UI framework conversions and design system upgrades.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill">Python</span>
+            <span class="tag-pill">CLI</span>
+            <span class="tag-pill">Automation</span>
+          </div>
+        </article>
+
+        <!-- more -->
+        <article class="glass rounded-2xl p-6 card-hover group animate-slideUp animate-delay-200">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </div>
+            <div class="flex items-center gap-2 text-yellow-400">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <span class="text-sm">5★</span>
+            </div>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-indigo-300 transition-colors">
+            <a href="https://github.com/Ash-Blanc/more" target="_blank" class="link-underline">more</a>
+          </h3>
+          <p class="text-gray-400 text-sm mb-4">Research tackling bottlenecks in video generation AI — original ideas, architectural improvements, and empirical studies.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill">PyTorch</span>
+            <span class="tag-pill">Research</span>
+            <span class="tag-pill">Video GenAI</span>
+          </div>
+        </article>
+
+        <!-- skill-optimizer -->
+        <article class="glass rounded-2xl p-6 card-hover group animate-slideUp animate-delay-300">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div class="flex items-center gap-2 text-yellow-400">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <span class="text-sm">4★</span>
+            </div>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-indigo-300 transition-colors">
+            <a href="https://github.com/Ash-Blanc/skill-optimizer" target="_blank" class="link-underline">skill-optimizer</a>
+          </h3>
+          <p class="text-gray-400 text-sm mb-4">Optimize AI agent skills using DSPy and Agno — fine-tunes LLM agents for better tool selection and reasoning.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill">DSPy</span>
+            <span class="tag-pill">Agno</span>
+            <span class="tag-pill">Agents</span>
+          </div>
+        </article>
+
+        <!-- labswarm -->
+        <article class="glass rounded-2xl p-6 card-hover group animate-slideUp animate-delay-400">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </div>
+            <div class="text-sm text-gray-500">self-hosted</div>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-indigo-300 transition-colors">
+            <a href="https://github.com/Agentra-Labs/labswarm" target="_blank" class="link-underline">labswarm</a>
+          </h3>
+          <p class="text-gray-400 text-sm mb-4">Autonomous research swarm using the Agentica SDK — multi-agent system with SQLite persistence, FastAPI dashboard, and arXiv/bioRxiv/PubMed integration.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill">Agentica</span>
+            <span class="tag-pill">FastAPI</span>
+            <span class="tag-pill">SQLite</span>
+          </div>
+        </article>
+
+        <!-- migru -->
+        <article class="glass rounded-2xl p-6 card-hover group animate-slideUp animate-delay-500">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <div class="flex items-center gap-2 text-yellow-400">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <span class="text-sm">2★</span>
+            </div>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-indigo-300 transition-colors">
+            <a href="https://github.com/Ash-Blanc/migru" target="_blank" class="link-underline">migru</a>
+            <span class="text-sm text-gray-500 font-normal ml-2">( migraine support )</span>
+          </h3>
+          <p class="text-gray-400 text-sm mb-4">A warm, voice-first AI agent built to support people through migraines — ambient presence, gentle check-ins, and pain tracking.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill">Healthcare</span>
+            <span class="tag-pill">Voice AI</span>
+            <span class="tag-pill">Social Good</span>
+          </div>
+        </article>
+
+        <!-- aaspaas -->
+        <article class="glass rounded-2xl p-6 card-hover group animate-slideUp animate-delay-600">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="text-sm text-gray-500">core project</div>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-indigo-300 transition-colors">
+            <a href="https://github.com/Agentra-Labs/aaspaas" target="_blank" class="link-underline">aaspaas</a>
+          </h3>
+          <p class="text-gray-400 text-sm mb-4">Digitizing local businesses — connecting hospitals, restaurants, and retail with student delivery partners. Platform for the next million micro-businesses.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill">Full-stack</span>
+            <span class="tag-pill">EdTech</span>
+            <span class="tag-pill">Platform</span>
+          </div>
+        </article>
+
+        <!-- clawbridge -->
+        <article class="glass rounded-2xl p-6 card-hover group animate-slideUp animate-delay-700">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            </div>
+            <div class="flex items-center gap-2 text-yellow-400">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <span class="text-sm">3★</span>
+            </div>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-indigo-300 transition-colors">
+            <a href="https://github.com/Ash-Blanc/clawbridge" target="_blank" class="link-underline">clawbridge</a>
+          </h3>
+          <p class="text-gray-400 text-sm mb-4">Deploy OpenClaw-style agents to any AI agent framework — portable agent abstractions across Agno, LangChain, and more.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill">Agents</span>
+            <span class="tag-pill">Interoperability</span>
+            <span class="tag-pill">Open Source</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SMALL PROJECTS GRID -->
+    <section class="mb-24">
+      <h2 class="text-2xl md:text-3xl font-serif font-semibold mb-8 flex items-center gap-3">
+        <span class="text-indigo-400">◐</span> More Experiments
+      </h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a href="https://github.com/Ash-Blanc/dia-mcp" target="_blank" class="glass p-4 rounded-xl card-hover group animate-slideUp animate-delay-800">
+          <p class="text-white font-medium text-sm group-hover:text-indigo-300 transition-colors">dia-mcp</p>
+          <p class="text-gray-500 text-xs mt-1">UI/UX MCP Server</p>
+        </a>
+        <a href="https://github.com/Ash-Blanc/forge-ai" target="_blank" class="glass p-4 rounded-xl card-hover group animate-slideUp animate-delay-800">
+          <p class="text-white font-medium text-sm group-hover:text-indigo-300 transition-colors">forge-ai</p>
+          <p class="text-gray-500 text-xs mt-1">AI Agent Builder</p>
+        </a>
+        <a href="https://github.com/Ash-Blanc/qverse" target="_blank" class="glass p-4 rounded-xl card-hover group animate-slideUp animate-delay-800">
+          <p class="text-white font-medium text-sm group-hover:text-indigo-300 transition-colors">qverse</p>
+          <p class="text-gray-500 text-xs mt-1">Quantum Exploration</p>
+        </a>
+        <a href="https://github.com/Ash-Blanc/code-integrity-auditor" target="_blank" class="glass p-4 rounded-xl card-hover group animate-slideUp animate-delay-800">
+          <p class="text-white font-medium text-sm group-hover:text-indigo-300 transition-colors">code-integrity-auditor</p>
+          <p class="text-gray-500 text-xs mt-1">AI Hallucination Detector</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 pt-8 pb-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-gray-500 text-sm">
+          Built by Ashwani — exploring the edges of AI & software.
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="mailto:ashwaniburnwal@gmail.com" class="text-gray-400 hover:text-white transition-colors link-underline text-sm">ashwaniburnwal@gmail.com</a>
+          <span class="text-gray-600">·</span>
+          <span class="text-gray-500 text-sm">India</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Optional: Intersection Observer for scroll-triggered animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.animate-slideUp, .animate-slideIn').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
